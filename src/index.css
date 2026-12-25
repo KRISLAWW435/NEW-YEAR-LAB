@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Rubik", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-lab-bg: #edf5fa;
+  --color-lab-surface: #e1eff6;
+  --color-lab-card: #ffffff;
+  --color-lab-pine: #182834;
+  --color-lab-teal: #06b8be;
+  --color-lab-teal-dark: #048085;
+  --color-lab-teal-hover: #05a1a6;
+  --color-lab-gold: #f4c914;
+  --color-lab-gold-soft: #fdf5cc;
+  --color-lab-ink: #1e2a34;
+  --color-lab-muted: #546775;
+  --color-lab-border: #d0e1ec;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-lab-bg);
+    color: var(--color-lab-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, input, textarea, select {
+    &:focus-visible {
+      outline: 2px solid var(--color-lab-teal);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Crisp frosty studio canvas */
+.winter-studio-bg {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(6, 184, 190, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 14%, rgba(244, 201, 20, 0.12), transparent 34%),
+    linear-gradient(180deg, #eaf4fa 0%, #f4f9fc 55%, #e8f2f8 100%);
+}
+
+/* Gentle snow drift animation */
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-8vh) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(105vh) translateX(22px);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Festive subtle garland glow pulse */
+@keyframes garland-twinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.garland-bulb {
+  animation: garland-twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes lab-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-lab-pop {
+  animation: lab-pop 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes confetti-pop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -48px)) scale(1.1) rotate(var(--rot, 160deg));
+  }
+}
+
+.confetti-piece {
+  animation: confetti-pop 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-particle,
+  .garland-bulb,
+  .confetti-piece {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
